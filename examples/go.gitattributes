@@ -1,0 +1,26 @@
+# .gitattributes for a Go project
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   go.mod, go.sum                     (data-typed languages — never counted)
+#   vendor/                            (vendored: vendor.yml)
+#   testdata/                          (vendored: vendor.yml)
+#   any .go file whose first lines
+#   start with "// Code generated"     (generated: generated.rb — this
+#                                       covers *.pb.go, mockgen output,
+#                                       stringer output, and most modern
+#                                       Go code generators)
+#   Gopkg.lock, glide.lock             (generated: generated.rb)
+#
+# Most Go repositories need NO .gitattributes for stats at all:
+# the toolchain's conventions are already in Linguist's defaults.
+#
+# Rules below are for the exceptions. Delete lines that do not apply.
+
+# Generated code from older tools that do not write the standard
+# "// Code generated" header (e.g. legacy go-bindata output).
+# Name the exact files rather than guessing with wide patterns.
+bindata.go linguist-generated
+
+# Third-party code copied in under a folder name Linguist does not
+# recognize. (vendor/ and third_party/ are covered by default.)
+internal/forked/** linguist-vendored

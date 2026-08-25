@@ -1,0 +1,18 @@
+# This repository demonstrates its own subject.
+#
+# Mark everything under examples/ as documentation. Honesty note:
+# for stats this restates a default — Linguist's documentation.yml
+# already excludes a root-level examples/ folder. We keep the rule
+# because it states our intent in the file readers came here to
+# learn about, and because the default is root-anchored: if these
+# files ever move deeper into the tree, the explicit rule still holds.
+examples/** linguist-documentation
+
+# Tell GitHub to highlight our example files like real .gitattributes
+# files. Linguist only recognizes the "Git Attributes" language by the
+# exact filename ".gitattributes", so "python.gitattributes" would not
+# be highlighted without this. The language name has a space, which
+# becomes a hyphen in the attribute value (per Linguist's overrides
+# doc). Git Attributes is a data-type language, so this changes
+# highlighting only — these files never count toward stats either way.
+examples/*.gitattributes linguist-language=Git-Attributes

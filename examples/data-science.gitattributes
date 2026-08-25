@@ -1,0 +1,32 @@
+# .gitattributes for a data-science project
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   CSV, JSON, YAML, TOML, XML, SQL files  (data-typed languages — never
+#                                           counted in stats, no rule needed)
+#   Parquet, pickle, model weights          (binary — never counted)
+#   poetry.lock, uv.lock, Pipfile.lock,
+#   pixi.lock                               (generated: generated.rb)
+#   htmlcov/ coverage reports               (generated: generated.rb)
+#
+# So: you need NO rules for a data/ folder full of CSV or JSON.
+#
+# The one real problem in data-science repos is notebooks.
+# "Jupyter Notebook" is a markup-type language in Linguist, so .ipynb
+# files DO count toward stats — and stats count BYTES. A notebook is
+# stored as JSON including cell outputs and embedded images, so a few
+# notebooks with plots can dominate the whole repository.
+
+# Option A (most common): exclude notebooks from stats entirely.
+*.ipynb linguist-vendored
+
+# Option B: keep notebooks counted (as "Jupyter Notebook") — then
+# delete the rule above and add nothing. That is the default.
+#
+# NEVER do this:
+#   *.ipynb linguist-language=Python
+# It would count every byte of notebook JSON — outputs, base64
+# images, metadata — as Python you supposedly wrote.
+
+# Generated analysis reports, if you commit them (HTML exports,
+# rendered dashboards).
+reports/** linguist-generated

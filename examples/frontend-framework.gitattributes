@@ -1,0 +1,35 @@
+# .gitattributes for a front-end framework project
+# (React, Vue, Svelte, Angular, Next.js, Nuxt, and similar)
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   node_modules/, dist/                (vendored: vendor.yml)
+#   *.min.js, *.min.css, source maps    (vendored + generated)
+#   __generated__/ folders
+#   (Relay and other codegen)           (generated: generated.rb)
+#   bundled framework CSS: bootstrap,
+#   normalize.css, bulma, animate.css,
+#   font-awesome, and more              (vendored: vendor.yml)
+#   package-lock.json, pnpm-lock.yaml,
+#   bun.lock                            (generated: generated.rb)
+#   yarn.lock                           (YAML, a data type — never counted)
+#   SVG icons                           (SVG is a data type — never counted)
+#   .next/, .nuxt/, .svelte-kit/        (normally gitignored, so never
+#                                        analyzed)
+#
+# Rules below cover what the defaults miss. Delete lines that do not
+# apply to your project.
+
+# Codegen output named with a .gen suffix (e.g. TanStack Router's
+# routeTree.gen.ts, GraphQL codegen configured to *.gen.ts).
+*.gen.ts linguist-generated
+*.gen.js linguist-generated
+
+# Generated API clients or types outside a __generated__/ folder.
+src/api/generated/** linguist-generated
+
+# A built Storybook, if you commit it.
+storybook-static/** linguist-generated
+
+# Compiled output committed under build/ (dist/ is a default; build/
+# is not).
+build/** linguist-generated

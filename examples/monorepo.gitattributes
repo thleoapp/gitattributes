@@ -1,0 +1,29 @@
+# .gitattributes for a monorepo (packages/, apps/, or similar layout)
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   node_modules/, dist/, vendor/,
+#   testdata/, cache/                  (vendored at ANY depth: vendor.yml)
+#   lockfiles at any depth             (generated: generated.rb)
+#   any-level Documentation/ folders   (documentation: documentation.yml)
+#
+# THE MONOREPO CATCH: some documentation defaults are anchored to the
+# repository ROOT. Linguist excludes docs/, examples/, demos/, samples/
+# and man/ only at the top level. The same folders nested inside a
+# package are NOT excluded — this is the main reason monorepos need a
+# .gitattributes file.
+
+# Nested docs and examples inside packages and apps.
+packages/*/docs/** linguist-documentation
+packages/*/examples/** linguist-documentation
+apps/*/docs/** linguist-documentation
+
+# Generated code inside individual packages (API clients, protocol
+# stubs) that lacks a generated header and lives outside
+# __generated__/ folders.
+packages/*/src/generated/** linguist-generated
+
+# TIP: paths in a .gitattributes file are resolved relative to where
+# the file sits. Instead of maintaining every rule at the root, each
+# package can carry its own .gitattributes:
+#   packages/sdk/.gitattributes containing "docs/** linguist-documentation"
+# applies to packages/sdk/docs/.

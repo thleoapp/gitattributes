@@ -1,0 +1,22 @@
+# .gitattributes for a Ruby / Rails project
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   Gemfile.lock                     (data-typed language — never counted)
+#   vendor/                          (vendored: vendor.yml)
+#   db/structure.sql                 (SQL is a data type — never counted)
+#   config/*.yml                     (YAML is a data type — never counted)
+#   Sorbet RBI files carrying the
+#   standard generated header        (generated: generated.rb)
+#
+# Rules below cover what the defaults miss. Delete lines that do not
+# apply to your project.
+
+# Rails maintains db/schema.rb automatically from migrations.
+db/schema.rb linguist-generated
+
+# Compiled assets, if you commit them (jsbundling/cssbundling output).
+app/assets/builds/** linguist-generated
+
+# Third-party code copied into the repo under a folder name Linguist
+# does not recognize. (vendor/ and third_party/ are covered by default.)
+lib/forked/** linguist-vendored

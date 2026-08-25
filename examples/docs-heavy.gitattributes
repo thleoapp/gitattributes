@@ -1,0 +1,38 @@
+# .gitattributes for a documentation-heavy project
+# (a docs site, a book, a knowledge base, a README-driven repo)
+#
+# FIRST, THE HONEST PART: prose never counts.
+# Markdown, AsciiDoc, reStructuredText, Org and plain text are
+# prose-type languages in Linguist. They are NEVER included in
+# language stats — with or without rules. If you were told to mark
+# *.md as vendored "so Markdown stops swamping your stats", that
+# advice is folklore: Markdown was never counted. Do not add:
+#   *.md linguist-vendored        <- does nothing for stats
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   a root-level docs/ folder          (documentation: documentation.yml)
+#   root-level examples/, demos/,
+#   samples/, man/                     (documentation: documentation.yml)
+#   README, LICENSE, CHANGELOG,
+#   CONTRIBUTING, CITATION files       (documentation: documentation.yml)
+#   docs/_build/, docs/themes/ etc.    (Sphinx output: vendor.yml)
+#   YAML/JSON config, SVG diagrams     (data types — never counted)
+#
+# So what DOES linguist-documentation change here? It excludes CODE.
+# In a docs-heavy repo the counted bytes are the site generator's
+# JavaScript/TypeScript, custom theme components, CSS, and runnable
+# code snippets. If you consider those part of the documentation,
+# say so:
+
+# A docs site (Docusaurus, VitePress, Starlight...) living in its own
+# folder. This removes its JS/TS/CSS from stats; the Markdown inside
+# was never counted anyway.
+website/** linguist-documentation
+
+# Runnable code samples that exist only to illustrate the docs,
+# outside the root-level examples/ folder that is excluded by default.
+snippets/** linguist-documentation
+
+# The opposite direction also works: keep a real tool counted even
+# though it lives inside docs/ (excluded by default at the root).
+docs/tools/build.py -linguist-documentation

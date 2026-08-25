@@ -1,0 +1,26 @@
+# .gitattributes for a .NET (C# / VB) project
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   *.Designer.cs, *.Designer.vb       (generated: generated.rb)
+#   *.feature.cs (SpecFlow codegen)    (generated: generated.rb)
+#   .NET XML doc files                 (generated: generated.rb)
+#   NuGet packages/<name>.<version>/   (vendored: vendor.yml)
+#   bundled jQuery/MS Ajax scripts     (vendored: vendor.yml)
+#   *.csproj, *.sln, *.xaml, *.resx    (XML is a data type — never counted)
+#   bin/, obj/                         (normally gitignored, so never
+#                                       analyzed)
+#
+# Rules below cover what the defaults miss. Delete lines that do not
+# apply to your project.
+
+# Client-side libraries restored into wwwroot/lib (LibMan) or copied
+# in by hand.
+wwwroot/lib/** linguist-vendored
+
+# Compiled front-end assets, if you commit them.
+wwwroot/dist/** linguist-generated
+
+# EF Core scaffolded migrations. The *.Designer.cs half is excluded
+# by default; the migration class itself is not. Skip this rule if
+# your team hand-edits migrations — then they are code you wrote.
+Migrations/** linguist-generated

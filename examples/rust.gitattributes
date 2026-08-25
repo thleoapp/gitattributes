@@ -1,0 +1,21 @@
+# .gitattributes for a Rust project
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   Cargo.lock                (generated: generated.rb)
+#   Cargo.toml.orig           (generated: generated.rb)
+#   Cargo.toml                (TOML is a data type — never counted)
+#   target/                   (normally gitignored, so never analyzed)
+#
+# Most Rust repositories need NO .gitattributes for stats at all.
+#
+# Rules below are for the exceptions. Delete lines that do not apply.
+
+# Committed bindgen output (FFI bindings generated from C headers).
+src/bindings.rs linguist-generated
+
+# Committed cbindgen output (C headers generated from Rust).
+include/** linguist-generated
+
+# Third-party code copied into the repo under a folder name Linguist
+# does not recognize. (vendor/ and third_party/ are covered by default.)
+crates/forked/** linguist-vendored
