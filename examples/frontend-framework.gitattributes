@@ -1,5 +1,7 @@
 # .gitattributes for a front-end framework project
-# (React, Vue, Svelte, Angular, Next.js, Nuxt, and similar)
+# (React, Vue, Svelte, Angular, Next.js, Nuxt, Astro, and similar —
+# one file on purpose: per-framework variants would be nine-tenths
+# identical, and the differences fit on single lines below)
 #
 # ALREADY EXCLUDED BY DEFAULT — do not repeat these:
 #   node_modules/, dist/                (vendored: vendor.yml)
@@ -13,8 +15,16 @@
 #   bun.lock                            (generated: generated.rb)
 #   yarn.lock                           (YAML, a data type — never counted)
 #   SVG icons                           (SVG is a data type — never counted)
-#   .next/, .nuxt/, .svelte-kit/        (normally gitignored, so never
+#   next-env.d.ts, src/env.d.ts,
+#   .astro/types.d.ts                   (every *.d.ts is vendored:
+#                                        vendor.yml)
+#   .next/, .nuxt/, .svelte-kit/,
+#   .astro/                             (normally gitignored, so never
 #                                        analyzed)
+#
+# And a non-problem: .vue and .astro single-file components are
+# markup-type languages in Linguist (Vue, Astro), so they count —
+# correctly. They are code you wrote; no rule needed or wanted.
 #
 # Rules below cover what the defaults miss. Delete lines that do not
 # apply to your project.
@@ -33,3 +43,7 @@ storybook-static/** linguist-generated
 # Compiled output committed under build/ (dist/ is a default; build/
 # is not).
 build/** linguist-generated
+
+# A committed Next.js static export (`output: 'export'` writes to
+# out/). Astro and Vite write to dist/, which is a default.
+out/** linguist-generated

@@ -1,4 +1,5 @@
-# .gitattributes for a .NET (C# / VB) project
+# .gitattributes for a .NET (C# / VB) project,
+# including ASP.NET Core and Blazor
 #
 # ALREADY EXCLUDED BY DEFAULT — do not repeat these:
 #   *.Designer.cs, *.Designer.vb       (generated: generated.rb)
@@ -9,6 +10,13 @@
 #   *.csproj, *.sln, *.xaml, *.resx    (XML is a data type — never counted)
 #   bin/, obj/                         (normally gitignored, so never
 #                                       analyzed)
+#
+# A Blazor note, not a problem: .razor and .cshtml files are the
+# "HTML+Razor" language in Linguist — a markup type, so they COUNT.
+# And because HTML+Razor is grouped under HTML, the language bar
+# reports those bytes as "HTML". That is correct classification of
+# code you wrote, not an error. Do not relabel it:
+#   *.razor linguist-language=C#       <- counts your markup as C#
 #
 # Rules below cover what the defaults miss. Delete lines that do not
 # apply to your project.
@@ -24,3 +32,12 @@ wwwroot/dist/** linguist-generated
 # by default; the migration class itself is not. Skip this rule if
 # your team hand-edits migrations — then they are code you wrote.
 Migrations/** linguist-generated
+
+# A published Blazor WebAssembly site committed to the repo (e.g. for
+# GitHub Pages): the _framework/ folder holds the runtime and your
+# assemblies as .wasm plus loader scripts (blazor.webassembly.js,
+# dotnet.js) and blazor.boot.json. Most of it is binary or minified
+# and would be skipped anyway; this rule covers the rest and hides
+# the folder in diffs. (If you publish into a root-level docs/
+# folder, that is already excluded as documentation.)
+**/_framework/** linguist-generated

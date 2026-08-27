@@ -13,9 +13,10 @@ How the attributes work, and how to verify your rules with `git check-attr`, is 
 | [go.gitattributes](go.gitattributes) | A Go module — usually needs nothing; covers the rare legacy-codegen exceptions. |
 | [rust.gitattributes](rust.gitattributes) | A Rust crate — usually needs nothing; covers committed bindgen/cbindgen output. |
 | [java-kotlin.gitattributes](java-kotlin.gitattributes) | A Java or Kotlin project — wrappers are already handled; covers committed codegen. |
-| [dotnet.gitattributes](dotnet.gitattributes) | A .NET solution — covers wwwroot libraries and EF Core migrations. |
+| [dotnet.gitattributes](dotnet.gitattributes) | A .NET solution, including Blazor — covers wwwroot libraries, EF Core migrations, committed WASM publishes, and why .razor shows as HTML. |
 | [php.gitattributes](php.gitattributes) | A PHP or Laravel app — covers committed front-end builds and IDE helper files. |
 | [ruby.gitattributes](ruby.gitattributes) | A Ruby or Rails app — covers db/schema.rb and committed asset builds. |
-| [frontend-framework.gitattributes](frontend-framework.gitattributes) | A React/Vue/Svelte/Next-style app — covers codegen suffixes and committed builds. |
+| [frontend-framework.gitattributes](frontend-framework.gitattributes) | A React/Vue/Svelte/Next/Astro-style app — covers codegen suffixes, committed builds, and static exports. |
+| [legacy-bootstrap-jquery.gitattributes](legacy-bootstrap-jquery.gitattributes) | A pre-bundler site with committed Bootstrap/jQuery/theme assets — covers what the generous defaults still miss. |
 | [monorepo.gitattributes](monorepo.gitattributes) | Several packages in one repo — nested docs/ and examples/ are NOT excluded by default. |
 | [docs-heavy.gitattributes](docs-heavy.gitattributes) | Mostly documentation — honest about the fact that prose never counts anyway. |

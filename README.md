@@ -89,6 +89,17 @@ Rules for the name: it must be a language Linguist knows, it is case-insensitive
 Use this one only for genuine misclassification (for example, C-family `.h` headers detected as the wrong language).
 Do **not** use it to relabel data as code — see the notebook warning below.
 
+#### A worked example: this repository
+
+The files in [`examples/`](examples/) are named like `python.gitattributes` — but Linguist only recognizes the "Git Attributes" language by the exact filename `.gitattributes` (its languages.yml entry lists that one filename and no extensions), so GitHub would show them as plain text.
+This repository's own [`.gitattributes`](.gitattributes) fixes that with the very attribute it teaches:
+
+```gitattributes
+examples/*.gitattributes linguist-language=Git-Attributes
+```
+
+Note the two rules from above in action: the space in "Git Attributes" becomes a hyphen, and because Git Attributes is a data-type language, this changes syntax highlighting only — the files were never going to count toward stats either way.
+
 ### Undoing a default with `-`
 
 A leading minus removes an attribute. This is how you tell Linguist to count something it excludes by default:

@@ -1,0 +1,55 @@
+# .gitattributes for a legacy Bootstrap / jQuery era site
+# (a pre-bundler front-end: libraries unpacked into assets/, plugin
+# folders committed wholesale, a purchased HTML theme)
+#
+# ALREADY EXCLUDED BY DEFAULT — do not repeat these:
+#   files NAMED bootstrap*.(js|css|less|scss|styl)
+#   at any depth: bootstrap.css, bootstrap.bundle.js,
+#   bootstrap-theme.min.css...           (vendored: vendor.yml)
+#   bootstrap-datepicker/ folders        (vendored: vendor.yml)
+#   jquery.js, versioned jquery-3.7.1.js (vendored: vendor.yml)
+#   jquery-ui*, jquery.dataTables.js,
+#   jquery.fancybox.*, jquery.fileupload*,
+#   MS validate/unobtrusive plugins      (vendored: vendor.yml)
+#   *.min.js, *.min.css, *-min.js/css    (vendored: vendor.yml)
+#   prototype*.js, angular*.js, react*.js,
+#   d3*.js, html5shiv.js, versioned
+#   modernizr-2.8.3.js and mootools      (vendored: vendor.yml)
+#   font-awesome/ stylesheets; normalize,
+#   animate, foundation, materialize,
+#   skeleton, bulma css                  (vendored: vendor.yml)
+#   vendor/, vendors/, third_party/,
+#   extern/, external(s)/ folders        (vendored: vendor.yml)
+#   images and web fonts                 (binary — never counted)
+#
+# THE CATCH: most of those rules match FILE NAMES, not folders. A
+# stock Bootstrap dist folder happens to be fully covered because
+# every text file in it is named bootstrap*, but the era's other
+# naming conventions slip through the name patterns:
+#   jquery.slim.js, jquery-3.7.1.slim.js  (un-minified slim builds)
+#   jquery.<plugin>.js                    (only a handful of famous
+#                                          plugins are in vendor.yml)
+#   modernizr.js                          (only versioned names match)
+#   respond.js, owl.carousel.js, and
+#   every other unpacked plugin file
+#
+# Rules below cover what the defaults miss. Delete lines that do not
+# apply to your project.
+
+# Folders of unpacked third-party libraries and plugins, whatever
+# your era called them. (vendor/ and third_party/ are defaults;
+# these names are not.)
+assets/libs/** linguist-vendored
+assets/plugins/** linguist-vendored
+js/plugins/** linguist-vendored
+
+# A purchased or downloaded HTML theme's own JS/CSS, committed
+# wholesale next to your customizations.
+assets/theme/** linguist-vendored
+
+# Un-minified library files the default name patterns miss, sitting
+# loose next to your own scripts. Name the exact files rather than
+# guessing with wide patterns.
+js/jquery.slim.js linguist-vendored
+js/modernizr.js linguist-vendored
+js/respond.js linguist-vendored
